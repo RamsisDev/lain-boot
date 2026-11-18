@@ -38,6 +38,7 @@ PINK = (0xD2, 0x73, 0x8A)    # selected_item_color / icons
 GREY = (0xCC, 0xCC, 0xCC)    # countdown
 BG = (0, 0, 0)               # desktop-color
 POCKET_MIN = 800             # enclosed backdrop areas >= this (source px) are keyed too
+SPECK_MAX = 60       # enclosed light pockets smaller than this (source px) are leftover backdrop specks
 
 # Layout (canvas coordinates)
 SUBJECT_H = 330              # height of the Lain cut-out
@@ -194,7 +195,9 @@ def cutout():
                 if 0 <= ny < hgt and 0 <= nx < wid and near[ny, nx] and not seen[ny, nx]:
                     seen[ny, nx] = True
                     queue.append((ny, nx))
-        if len(comp) >= POCKET_MIN:
+        # pockets that are tiny (stray backdrop specks at the hair edge) or big are backdrop;
+        # mid-sized ones are the eye whites and stay
+        if len(comp) >= POCKET_MIN or len(comp) < SPECK_MAX:
             ys, xs = zip(*comp)
             bg[list(ys), list(xs)] = True
     # eat the light JPEG halo just outside the silhouette
