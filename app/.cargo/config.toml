@@ -1,0 +1,3 @@
+# Default build target, so a plain `cargo build --release` also works.
+[build]
+target = "x86_64-unknown-uefi"

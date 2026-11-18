@@ -1,0 +1,4 @@
+# placeholder layout: key x y
+windows 196 130
+nixos 196 186
+count 250 290

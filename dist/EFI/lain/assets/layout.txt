@@ -1,0 +1,4 @@
+# lain-boot menu layout: key x y (top-left on the 640x360 canvas)
+windows 352 108
+nixos 352 162
+count 352 266

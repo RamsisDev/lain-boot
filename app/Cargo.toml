@@ -1,0 +1,29 @@
+[package]
+name = "lainboot"
+version = "0.1.0"
+edition = "2024"
+description = "lain-boot: animated UEFI boot menu (Windows / NixOS chainloader)"
+publish = false
+
+[[bin]]
+name = "lainboot"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+# `global_allocator` gives us `alloc` on top of UEFI pool memory.
+# We deliberately do NOT enable `panic_handler`: the stock one powers the machine
+# off after 10 s. Ours (src/main.rs) falls back to booting Windows instead.
+uefi = { version = "0.41.0", default-features = false, features = ["alloc", "global_allocator"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1
+debug = false
+strip = true
+
+[profile.dev]
+panic = "abort"

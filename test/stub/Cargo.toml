@@ -1,0 +1,20 @@
+[package]
+name = "lainboot-test-stubs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+uefi = { version = "0.41.0", features = ["panic_handler"] }
+
+[[bin]]
+name = "stub_windows"
+path = "src/bin/stub_windows.rs"
+
+[[bin]]
+name = "stub_nixos"
+path = "src/bin/stub_nixos.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
