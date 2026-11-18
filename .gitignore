@@ -5,3 +5,4 @@ test/target/
 test/out/
 test/qemu/
 __pycache__/
+test/videos/
