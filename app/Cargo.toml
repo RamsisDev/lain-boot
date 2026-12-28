@@ -3,6 +3,7 @@ name = "lainboot"
 version = "0.1.0"
 edition = "2024"
 description = "lain-boot: animated UEFI boot menu (Windows / NixOS chainloader)"
+license = "GPL-3.0-or-later"
 publish = false
 
 [[bin]]
